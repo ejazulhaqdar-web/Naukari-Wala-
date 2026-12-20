@@ -148,74 +148,76 @@ Find Jobs • Build Your Future
 </footer>
 
 <script>
-const jobsData = [
-{
-title:"Government Job Updates",
-company:"National Jobs Portal",
-province:"Islamabad",
-sector:"Government",
-category:"Other",
-url:"https://njp.gov.pk/"
-},
-{
-title:"Police Recruitment Updates",
-company:"AJK Police",
-province:"AJK",
-sector:"Government",
-category:"Police",
-url:"https://ajkpolice.gok.pk/"
-},
-{
-title:"Army Recruitment Information",
-company:"Pakistan Army",
-province:"Islamabad",
-sector:"Government",
-category:"Army",
-url:"https://www.joinpakarmy.gov.pk/"
-},
-{
-title:"Federal Commission Jobs",
-company:"FPSC",
-province:"Islamabad",
-sector:"Government",
-category:"Other",
-url:"https://www.fpsc.gov.pk/"
+async function showJobs() {
+  const container = document.getElementById("jobs");
+  const search = document.getElementById("search").value.toLowerCase();
+  const province = document.getElementById("province").value;
+  const sector = document.getElementById("sector").value;
+  const category = document.getElementById("category").value;
+
+  container.innerHTML = "Loading jobs...";
+
+  try {
+    const response = await fetch("./jobs.json?t=" + Date.now());
+    if (!response.ok) throw new Error("Database unavailable");
+
+    const database = await response.json();
+    const jobs = database.jobs || [];
+
+    const filtered = jobs.filter(job =>
+      [job.title, job.company, job.location, job.category]
+        .join(" ").toLowerCase().includes(search) &&
+      (!province || job.province === province) &&
+      (!sector || job.sector === sector) &&
+      (!category || job.category === category)
+    );
+
+    document.getElementById("total").textContent = filtered.length;
+
+    container.innerHTML = filtered.length
+      ? filtered.map(job => `
+        <div class="card">
+          <span class="tag">${job.sector || "Job"}</span>
+          <h3>${escapeHTML(job.title)}</h3>
+          <div class="meta">
+            ${escapeHTML(job.company)}<br>
+            Location: ${escapeHTML(job.location)}<br>
+            Category: ${escapeHTML(job.category)}
+          </div>
+          <a class="apply"
+             href="${safeURL(job.url)}"
+             target="_blank" rel="noopener">
+             Official Apply Link ↗
+          </a>
+        </div>
+      `).join("")
+      : "<div class='card'>No jobs available yet.</div>";
+
+  } catch (error) {
+    container.textContent = "Job database could not load. Please refresh.";
+  }
 }
-];
 
-function showJobs(){
-let q=document.getElementById("search").value.toLowerCase();
-let p=document.getElementById("province").value;
-let s=document.getElementById("sector").value;
-let c=document.getElementById("category").value;
-
-let result=jobsData.filter(j=>
-(j.title+" "+j.company+" "+j.province).toLowerCase().includes(q) &&
-(!p||j.province===p) &&
-(!s||j.sector===s) &&
-(!c||j.category===c)
-);
-
-document.getElementById("total").innerText=result.length;
-
-document.getElementById("jobs").innerHTML=result.length?
-result.map(j=>`
-<div class="card">
-<span class="tag">${j.sector}</span>
-<h3>${j.title}</h3>
-<div class="meta">
-${j.company}<br>
-Location: ${j.province}<br>
-Department: ${j.category}
-</div>
-<a class="apply" href="${j.url}" target="_blank" rel="noopener">
-Check Official Website ↗
-</a>
-</div>
-`).join("")
-:"<div class='card'>No matching results found.</div>";
+function escapeHTML(value) {
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
 }
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol)
+      ? escapeHTML(url.href) : "#";
+  } catch {
+    return "#";
+  }
+}
+
 showJobs();
+</script>
+
 </script>
 </body>
 </html>
