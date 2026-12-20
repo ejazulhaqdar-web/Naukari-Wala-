@@ -1,0 +1,22 @@
+name: Naukari Wala Daily Job Check
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start daily check
+        run: |
+          echo "Naukari Wala daily check started."
+          echo "Pakistan time: 8:00 AM"
+          echo "Official job feeds still need to be connected."
+          echo "Do not treat this run as a verified vacancy update."
+          
