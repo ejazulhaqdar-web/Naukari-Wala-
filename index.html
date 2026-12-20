@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Naukari Wala — Pakistan Jobs</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--teal:#12a889;--ink:#172b4d;--muted:#62748a;--bg:#f3f7fb;--line:#e2eaf2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:22px max(18px,calc((100% - 1120px)/2)) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px}.logo{width:43px;height:43px;border-radius:14px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:22px}
+.pill{font-size:12px;border:1px solid #ffffff55;border-radius:30px;padding:7px 11px;color:#e7f4ff}
+.hero{padding:35px 0 16px;max-width:760px}.hero h1{font-size:clamp(29px,5vw,44px);line-height:1.1;margin:0 0 12px}.hero p{color:#d6e7f5;margin:0 0 22px}
+.search{display:grid;grid-template-columns:1fr auto;background:white;padding:6px;border-radius:15px;gap:6px;box-shadow:0 12px 35px #061b2c35}.search input{border:0;outline:0;padding:13px 12px;font-size:15px;min-width:0}.search button,.primary{background:var(--teal);color:white;border:0;border-radius:11px;padding:0 20px;font-weight:750;cursor:pointer}
+main{max-width:1120px;margin:24px auto;padding:0 18px}.notice{background:#fff8e8;border:1px solid #f4dfad;color:#72551a;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 24px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.stat strong{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 13px}.sectionhead h2{font-size:20px;margin:0}.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.filters select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink)}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.job{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 3px 12px #17324d08}.jobtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.tag{font-size:11px;font-weight:700;background:#eaf4ff;color:#1769aa;border-radius:30px;padding:6px 9px}.job h3{font-size:17px;margin:12px 0 5px}.org{font-size:13px;color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0;color:#52677d;font-size:12px}.meta span{background:#f4f7fa;padding:6px 8px;border-radius:7px}.jobfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;gap:8px}.deadline{font-size:12px;color:#64748b}.apply{color:white;background:var(--blue);text-decoration:none;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:750}
+.empty{background:white;border:1px dashed #cbd8e5;border-radius:14px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;padding:28px 18px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.jobs{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters select:last-child{grid-column:1/-1}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.search{grid-template-columns:1fr}.search button{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">NW</div><span>Naukari Wala</span></div>
+  <span class="pill">PAKISTAN JOBS PORTAL</span>
+ </div>
+ <div class="hero">
+  <h1>Find your next opportunity.</h1>
+  <p>Explore government and private-sector job announcements from across Pakistan.</p>
+  <div class="search"><input id="q" type="search" placeholder="Search job title, department or city…"><button id="searchBtn">Search Jobs</button></div>
+ </div>
+</header>
+<main>
+ <div class="notice"><strong>Demo version:</strong> The listings below are sample entries to demonstrate the app. They are not verified live vacancies. Confirm every vacancy, deadline and application method on the official department or testing-agency website before applying.</div>
+ <div class="stats">
+  <div class="stat"><strong id="jobCount">0</strong><span>Jobs shown</span></div>
+  <div class="stat"><strong>All Pakistan</strong><span>Coverage planned</span></div>
+  <div class="stat"><strong>Free MVP</strong><span>Starter version</span></div>
+ </div>
+ <div class="sectionhead"><h2>Explore vacancies</h2><span class="pill" style="background:#e7f3ff;color:#1769aa;border-color:#d6e9fa">Latest demo data</span></div>
+ <div class="filters">
+  <select id="province"><option value="">All provinces / regions</option><option>Azad Jammu & Kashmir</option><option>Gilgit-Baltistan</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad</option></select>
+  <select id="sector"><option value="">All sectors</option><option>Government</option><option>Private</option></select>
+  <select id="category"><option value="">All departments</option><option>Police</option><option>Education</option><option>Health</option><option>Administration</option><option>Other</option></select>
+ </div>
+ <div class="jobs" id="jobs"></div>
+</main>
+<footer>© <span id="year"></span> Naukari Wala. Always verify job details with the official source.</footer>
+<script>
+/*
+ Naukari Wala starter app.
+ To publish REAL vacancies, connect a trusted jobs API or a backend that checks
+ official department / testing-agency announcements. Do not scrape sites against
+ their terms. Never present sample records as live or verified jobs.
+*/
+const sampleJobs = [
+ {title:"Junior Clerk (Sample)",org:"Example Government Department",province:"Punjab",sector:"Government",category:"Administration",city:"Lahore",deadline:"Demo only",url:"https://njp.gov.pk/"},
+ {title:"Police Constable (Sample)",org:"Example Police Department",province:"Azad Jammu & Kashmir",sector:"Government",category:"Police",city:"Muzaffarabad",deadline:"Demo only",url:"https://ajkpolice.gok.pk/"},
+ {title:"School Teacher (Sample)",org:"Example Education Department",province:"Sindh",sector:"Government",category:"Education",city:"Karachi",deadline:"Demo only",url:"https://www.sindheducation.gov.pk/"},
+ {title:"Medical Officer (Sample)",org:"Example Health Organisation",province:"Khyber Pakhtunkhwa",sector:"Private",category:"Health",city:"Peshawar",deadline:"Demo only",url:"https://www.rozee.pk/"},
+ {title:"Data Entry Operator (Sample)",org:"Example Public Sector Office",province:"Islamabad",sector:"Government",category:"Other",city:"Islamabad",deadline:"Demo only",url:"https://njp.gov.pk/"},
+ {title:"Office Assistant (Sample)",org:"Example Company",province:"Balochistan",sector:"Private",category:"Administration",city:"Quetta",deadline:"Demo only",url:"https://www.rozee.pk/"}
+];
+const $=id=>document.getElementById(id);
+function render(){
+ const q=$("q").value.trim().toLowerCase(),p=$("province").value,s=$("sector").value,c=$("category").value;
+ const list=sampleJobs.filter(j=>(!q||[j.title,j.org,j.city,j.category].join(" ").toLowerCase().includes(q))&&(!p||j.province===p)&&(!s||j.sector===s)&&(!c||j.category===c));
+ $("jobCount").textContent=list.length;
+ $("jobs").innerHTML=list.length?list.map(j=>`<article class="job">
+  <div class="jobtop"><span class="tag">${j.sector}</span><span class="tag">${j.province}</span></div>
+  <h3>${escapeHTML(j.title)}</h3><div class="org">${escapeHTML(j.org)}</div>
+  <div class="meta"><span>📍 ${escapeHTML(j.city)}</span><span>🏢 ${escapeHTML(j.category)}</span></div>
+  <div class="jobfoot"><span class="deadline">Deadline: ${j.deadline}</span><a class="apply" href="${j.url}" target="_blank" rel="noopener noreferrer">Official site ↗</a></div>
+ </article>`).join(""):'<div class="empty">No matching demo jobs. Try changing your search or filters.</div>';
+}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+["q","province","sector","category"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",render));
+$("searchBtn").addEventListener("click",render);
+$("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
