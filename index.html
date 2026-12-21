@@ -333,115 +333,57 @@ function showJobs() {
   `).join("")
   : "<div class='card'>No approved jobs available yet.</div>";
 }
-
+ 
 function showAdminJobs() {
  $("adminJobs").innerHTML = allJobs.length
   ? allJobs.map(job => `
    <div class="card">
     <strong>${escapeHTML(job.title)}</strong>
-    <p class="meta">
-     ${escapeHTML(job.company)} |
-     ${escapeHTML(job.status)}
-    </p>
-    <button class="danger deleteJob"
-      data-id="${escapeHTML(job.id)}">Delete</button>
+    <p>${escapeHTML(job.company)}</p>
+    <p>Status: ${escapeHTML(job.status)}</p>
+
+    <button class="approveJob" data-id="${escapeHTML(job.id)}">
+      Approve
+    </button>
+
+    <button class="rejectJob danger" data-id="${escapeHTML(job.id)}">
+      Reject
+    </button>
+
+    <button class="deleteJob danger" data-id="${escapeHTML(job.id)}">
+      Delete
+    </button>
    </div>
   `).join("")
   : "No jobs added yet.";
 
- document.querySelectorAll(".deleteJob").forEach(button => {
-  button.addEventListener("click", async () => {
-   if (!isAdmin) return;
-   if (!confirm("Delete this job?")) return;
+ document.querySelectorAll(".approveJob").forEach(button => {
+  button.onclick = () => updateJobStatus(button.dataset.id,"approved");
+ });
 
-   try {
-    await deleteDoc(doc(db,"jobs",button.dataset.id));
-    $("adminMessage").textContent = "Job deleted.";
-    await loadJobs();
-   } catch(error) {
-    $("adminMessage").textContent = error.message;
-   }
-  });
+ document.querySelectorAll(".rejectJob").forEach(button => {
+  button.onclick = () => updateJobStatus(button.dataset.id,"rejected");
+ });
+
+ document.querySelectorAll(".deleteJob").forEach(button => {
+  button.onclick = async () => {
+   if (!confirm("Delete this job?")) return;
+   await deleteDoc(doc(db,"jobs",button.dataset.id));
+   await loadJobs();
+  };
  });
 }
 
-$("searchBtn").addEventListener("click",showJobs);
-$("search").addEventListener("input",showJobs);
-$("province").addEventListener("change",showJobs);
-$("sector").addEventListener("change",showJobs);
-$("category").addEventListener("change",showJobs);
-
-$("loginBtn").addEventListener("click",async () => {
- const email = $("adminEmail").value.trim();
- const password = $("adminPassword").value;
-
- try {
-  await signInWithEmailAndPassword(auth,email,password);
-  $("authMessage").textContent = "Login successful.";
- } catch(error) {
-  $("authMessage").textContent =
-   "Login failed: " + error.message;
- }
-});
-
-$("logoutBtn").addEventListener("click",async () => {
- await signOut(auth);
-});
-
-onAuthStateChanged(auth,async user => {
- isAdmin = !!user && user.uid === ADMIN_UID;
-
- $("loginBox").classList.toggle("hidden",isAdmin);
- $("adminPanel").classList.toggle("hidden",!isAdmin);
- $("logoutBtn").classList.toggle("hidden",!user);
-
- $("authMessage").textContent = user
-  ? (isAdmin ? "Admin logged in." : "This account is not an admin.")
-  : "Admin access only.";
-
- await loadJobs();
-});
-
-$("addJobBtn").addEventListener("click",async () => {
+async function updateJobStatus(id,status) {
  if (!isAdmin) return;
-
- const title = $("jobTitle").value.trim();
- const company = $("jobCompany").value.trim();
- const location = $("jobLocation").value.trim();
- const url = safeURL($("jobUrl").value.trim());
-
- if (!title || !company || !location || url === "#") {
-  $("adminMessage").textContent =
-   "Enter all details and a valid official URL.";
-  return;
- }
-
  try {
-  await addDoc(collection(db,"jobs"),{
-   title,
-   company,
-   location,
-   province:$("jobProvince").value,
-   sector:$("jobSector").value,
-   category:$("jobCategory").value,
-   url,
-   status:$("jobStatus").value,
-   createdAt:serverTimestamp()
-  });
-
-  $("adminMessage").textContent = "Job added successfully.";
-
-  ["jobTitle","jobCompany","jobLocation","jobUrl"]
-   .forEach(id => $(id).value = "");
-
+  const { updateDoc } = await import(
+   "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js"
+  );
+  await updateDoc(doc(db,"jobs",id),{status});
+  $("adminMessage").textContent = "Job status updated.";
   await loadJobs();
-
  } catch(error) {
-  $("adminMessage").textContent =
-   "Could not add job: " + error.message;
+  $("adminMessage").textContent = error.message;
  }
-});
-</script>
-
-</body>
-</html>
+}
