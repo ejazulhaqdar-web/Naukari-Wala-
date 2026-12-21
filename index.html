@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a43">
 <title>Naukari Wala | Pakistan Jobs</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172b4d}
@@ -14,15 +15,14 @@ header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:25
 h1{font-size:32px;margin:35px 0 10px}
 header p{color:#d9eafa}
 .search{display:flex;gap:8px;margin-top:20px}
-input,select{padding:13px;border:1px solid #dbe3ed;border-radius:9px;font-size:14px}
-input{flex:1;min-width:0}
-button{background:#12a889;color:white;border:0;border-radius:9px;padding:13px;cursor:pointer;font-weight:bold}
+input,select{padding:13px;border:1px solid #dbe3ed;border-radius:9px;font-size:14px;width:100%;margin:5px 0}
+.search input{flex:1;min-width:0}
+button{background:#12a889;color:white;border:0;border-radius:9px;padding:13px;cursor:pointer;font-weight:bold;margin:5px 0}
 main{max-width:1050px;margin:auto;padding:18px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat,.card,.source{background:white;padding:16px;border-radius:13px;border:1px solid #e2e8f0}
+.stat,.card,.source,.admin{background:white;padding:16px;border-radius:13px;border:1px solid #e2e8f0}
 .stat strong{display:block;color:#1769aa;font-size:20px}
 .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
-.filters select{width:100%;background:white}
 h2{font-size:21px}
 .jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .card h3{margin:12px 0 5px}
@@ -32,6 +32,9 @@ h2{font-size:21px}
 .source{margin-top:12px}
 .source a{color:#1769aa;font-weight:bold;text-decoration:none}
 .notice{background:#fff5dc;color:#775817;padding:13px;border-radius:10px;font-size:13px;line-height:1.5;margin:18px 0}
+.admin{margin-top:25px}
+.hidden{display:none}
+.danger{background:#d94848}
 footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
 @media(max-width:600px){
 .jobs{grid-template-columns:1fr}
@@ -43,6 +46,7 @@ footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -50,13 +54,11 @@ footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
 <div class="logo">NW</div>
 <strong>NAUKARI WALA 🇵🇰</strong>
 </div>
-
 <h1>Find Your Dream Job</h1>
 <p>Pakistan Government & Private Jobs Portal</p>
-
 <div class="search">
 <input id="search" placeholder="Search jobs, city or department">
-<button onclick="showJobs()">Search</button>
+<button id="searchBtn">Search</button>
 </div>
 </header>
 
@@ -77,7 +79,7 @@ eligibility and closing date on the official website.
 <h2>Find Jobs By Location</h2>
 
 <div class="filters">
-<select id="province" onchange="showJobs()">
+<select id="province">
 <option value="">All Pakistan</option>
 <option>AJK</option>
 <option>Punjab</option>
@@ -88,13 +90,13 @@ eligibility and closing date on the official website.
 <option>Gilgit Baltistan</option>
 </select>
 
-<select id="sector" onchange="showJobs()">
+<select id="sector">
 <option value="">All Jobs</option>
 <option>Government</option>
 <option>Private</option>
 </select>
 
-<select id="category" onchange="showJobs()">
+<select id="category">
 <option value="">All Departments</option>
 <option>Police</option>
 <option>Army</option>
@@ -105,39 +107,91 @@ eligibility and closing date on the official website.
 </div>
 
 <h2>Job Announcements</h2>
-<div class="jobs" id="jobs"></div>
+<div class="jobs" id="jobs">Connecting to database...</div>
+
+<!-- ADMIN LOGIN -->
+<section class="admin">
+<h2>Admin Login</h2>
+<p id="authMessage">Admin access only.</p>
+
+<div id="loginBox">
+<input id="adminEmail" type="email" placeholder="Admin email">
+<input id="adminPassword" type="password" placeholder="Admin password">
+<button id="loginBtn">Login</button>
+</div>
+
+<button id="logoutBtn" class="danger hidden">Logout</button>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="hidden">
+<h2>Add New Job</h2>
+
+<input id="jobTitle" placeholder="Job title">
+<input id="jobCompany" placeholder="Department / Company">
+<input id="jobLocation" placeholder="City / Location">
+
+<select id="jobProvince">
+<option value="AJK">AJK</option>
+<option value="Punjab">Punjab</option>
+<option value="Sindh">Sindh</option>
+<option value="KPK">KPK</option>
+<option value="Balochistan">Balochistan</option>
+<option value="Islamabad">Islamabad</option>
+<option value="Gilgit Baltistan">Gilgit Baltistan</option>
+</select>
+
+<select id="jobSector">
+<option>Government</option>
+<option>Private</option>
+</select>
+
+<select id="jobCategory">
+<option>Police</option>
+<option>Army</option>
+<option>Education</option>
+<option>Health</option>
+<option>Other</option>
+</select>
+
+<input id="jobUrl" type="url" placeholder="Official application URL">
+
+<select id="jobStatus">
+<option value="pending">Pending approval</option>
+<option value="approved">Approved - Publish</option>
+</select>
+
+<button id="addJobBtn">Add Job</button>
+<p id="adminMessage"></p>
+
+<h2>Manage Jobs</h2>
+<div id="adminJobs"></div>
+</div>
+</section>
 
 <h2>Official Job Websites</h2>
 
 <div class="source">
-<a href="https://njp.gov.pk/" target="_blank">National Jobs Portal ↗</a>
+<a href="https://njp.gov.pk/" target="_blank" rel="noopener">National Jobs Portal ↗</a>
 <p>Federal Government Jobs</p>
 </div>
-
 <div class="source">
-<a href="https://www.fpsc.gov.pk/" target="_blank">FPSC ↗</a>
+<a href="https://www.fpsc.gov.pk/" target="_blank" rel="noopener">FPSC ↗</a>
 <p>Federal Public Service Commission</p>
 </div>
-
 <div class="source">
-<a href="https://www.ppsc.gop.pk/" target="_blank">PPSC ↗</a>
-<p>Punjab Public Service Commission</p>
+<a href="https://www.ppsc.gop.pk/" target="_blank" rel="noopener">PPSC ↗</a>
 </div>
-
 <div class="source">
-<a href="https://www.spsc.gov.pk/" target="_blank">SPSC ↗</a>
+<a href="https://www.spsc.gov.pk/" target="_blank" rel="noopener">SPSC ↗</a>
 </div>
-
 <div class="source">
-<a href="https://www.kppsc.gov.pk/" target="_blank">KPPSC ↗</a>
+<a href="https://www.kppsc.gov.pk/" target="_blank" rel="noopener">KPPSC ↗</a>
 </div>
-
 <div class="source">
-<a href="https://www.bpsc.gob.pk/" target="_blank">BPSC ↗</a>
+<a href="https://www.bpsc.gob.pk/" target="_blank" rel="noopener">BPSC ↗</a>
 </div>
-
 <div class="source">
-<a href="https://ajkpsc.gov.pk/" target="_blank">AJK Public Service Commission ↗</a>
+<a href="https://ajkpsc.gov.pk/" target="_blank" rel="noopener">AJK Public Service Commission ↗</a>
 </div>
 
 </main>
@@ -147,89 +201,247 @@ eligibility and closing date on the official website.
 Find Jobs • Build Your Future
 </footer>
 
-<script>
-async function showJobs() {
-  const container = document.getElementById("jobs");
-  const search = document.getElementById("search").value.toLowerCase();
-  const province = document.getElementById("province").value;
-  const sector = document.getElementById("sector").value;
-  const category = document.getElementById("category").value;
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-  container.innerHTML = "Loading jobs...";
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-  try {
-    const response = await fetch("./jobs.json?t=" + Date.now());
-    if (!response.ok) throw new Error("Database unavailable");
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where,
+ addDoc,
+ deleteDoc,
+ doc,
+ serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    const database = await response.json();
-    const jobs = database.jobs || [];
+// YOUR FIREBASE CONFIG
+const firebaseConfig = {
+ apiKey: "AIzaSyA_zcqvx_tBAXUkED_h2l3u-WGSyHKXf4M",
+ authDomain: "ejaz-gallery.firebaseapp.com",
+ projectId: "ejaz-gallery",
+ storageBucket: "ejaz-gallery.firebasestorage.app",
+ messagingSenderId: "935204797810",
+ appId: "1:935204797810:web:b61579906502417f88b1eb",
+ measurementId: "G-CRBZJNHNWK"
+};
 
-    const filtered = jobs.filter(job =>
-      [job.title, job.company, job.location, job.category]
-        .join(" ").toLowerCase().includes(search) &&
-      (!province || job.province === province) &&
-      (!sector || job.sector === sector) &&
-      (!category || job.category === category)
-    );
+const ADMIN_UID = "zyAYt4IgjHWXY0EbHX8qH7MR85F3";
 
-    document.getElementById("total").textContent = filtered.length;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-    container.innerHTML = filtered.length
-      ? filtered.map(job => `
-        <div class="card">
-          <span class="tag">${job.sector || "Job"}</span>
-          <h3>${escapeHTML(job.title)}</h3>
-          <div class="meta">
-            ${escapeHTML(job.company)}<br>
-            Location: ${escapeHTML(job.location)}<br>
-            Category: ${escapeHTML(job.category)}
-          </div>
-          <a class="apply"
-             href="${safeURL(job.url)}"
-             target="_blank" rel="noopener">
-             Official Apply Link ↗
-          </a>
-        </div>
-      `).join("")
-      : "<div class='card'>No jobs available yet.</div>";
+const $ = id => document.getElementById(id);
 
-  } catch (error) {
-    container.textContent = "Job database could not load. Please refresh.";
-  }
-}
+let isAdmin = false;
+let allJobs = [];
 
 function escapeHTML(value) {
-  return String(value || "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[c]);
+ return String(value || "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
 function safeURL(value) {
-  try {
-    const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol)
-      ? escapeHTML(url.href) : "#";
-  } catch {
-    return "#";
-  }
+ try {
+  const url = new URL(value);
+  return ["https:","http:"].includes(url.protocol)
+   ? url.href : "#";
+ } catch {
+  return "#";
+ }
 }
 
-showJobs();
-function searchWebJobs() {
-  const q = document.getElementById("search").value.trim();
+async function loadJobs() {
+ const container = $("jobs");
+ container.textContent = "Loading jobs...";
 
-  if (!q) {
-    alert("Please enter a job name or department");
-    return;
+ try {
+  let snapshot;
+
+  if (isAdmin) {
+   snapshot = await getDocs(collection(db,"jobs"));
+  } else {
+   const approvedQuery = query(
+    collection(db,"jobs"),
+    where("status","==","approved")
+   );
+   snapshot = await getDocs(approvedQuery);
   }
 
-  const url =
-    "https://www.google.com/search?q=" +
-    encodeURIComponent(q + " Pakistan government jobs official");
+  allJobs = snapshot.docs.map(d => ({
+   id:d.id, ...d.data()
+  }));
 
-  window.open(url, "_blank");
+  showJobs();
 
+  if (isAdmin) showAdminJobs();
+
+ } catch(error) {
+  console.error(error);
+  container.textContent =
+   "Could not load jobs. Check Firebase Rules and connection.";
+ }
+}
+
+function showJobs() {
+ const search = $("search").value.trim().toLowerCase();
+ const province = $("province").value;
+ const sector = $("sector").value;
+ const category = $("category").value;
+
+ const filtered = allJobs.filter(job =>
+  [job.title,job.company,job.location,job.category]
+   .join(" ").toLowerCase().includes(search) &&
+  (!province || job.province === province) &&
+  (!sector || job.sector === sector) &&
+  (!category || job.category === category)
+ );
+
+ $("total").textContent = filtered.length;
+
+ $("jobs").innerHTML = filtered.length
+  ? filtered.map(job => `
+   <div class="card">
+    <span class="tag">${escapeHTML(job.sector)}</span>
+    <h3>${escapeHTML(job.title)}</h3>
+    <div class="meta">
+     ${escapeHTML(job.company)}<br>
+     Location: ${escapeHTML(job.location)}<br>
+     Province: ${escapeHTML(job.province)}<br>
+     Category: ${escapeHTML(job.category)}
+    </div>
+    <a class="apply"
+       href="${escapeHTML(safeURL(job.url))}"
+       target="_blank" rel="noopener">
+       Official Apply Link ↗
+    </a>
+   </div>
+  `).join("")
+  : "<div class='card'>No approved jobs available yet.</div>";
+}
+
+function showAdminJobs() {
+ $("adminJobs").innerHTML = allJobs.length
+  ? allJobs.map(job => `
+   <div class="card">
+    <strong>${escapeHTML(job.title)}</strong>
+    <p class="meta">
+     ${escapeHTML(job.company)} |
+     ${escapeHTML(job.status)}
+    </p>
+    <button class="danger deleteJob"
+      data-id="${escapeHTML(job.id)}">Delete</button>
+   </div>
+  `).join("")
+  : "No jobs added yet.";
+
+ document.querySelectorAll(".deleteJob").forEach(button => {
+  button.addEventListener("click", async () => {
+   if (!isAdmin) return;
+   if (!confirm("Delete this job?")) return;
+
+   try {
+    await deleteDoc(doc(db,"jobs",button.dataset.id));
+    $("adminMessage").textContent = "Job deleted.";
+    await loadJobs();
+   } catch(error) {
+    $("adminMessage").textContent = error.message;
+   }
+  });
+ });
+}
+
+$("searchBtn").addEventListener("click",showJobs);
+$("search").addEventListener("input",showJobs);
+$("province").addEventListener("change",showJobs);
+$("sector").addEventListener("change",showJobs);
+$("category").addEventListener("change",showJobs);
+
+$("loginBtn").addEventListener("click",async () => {
+ const email = $("adminEmail").value.trim();
+ const password = $("adminPassword").value;
+
+ try {
+  await signInWithEmailAndPassword(auth,email,password);
+  $("authMessage").textContent = "Login successful.";
+ } catch(error) {
+  $("authMessage").textContent =
+   "Login failed: " + error.message;
+ }
+});
+
+$("logoutBtn").addEventListener("click",async () => {
+ await signOut(auth);
+});
+
+onAuthStateChanged(auth,async user => {
+ isAdmin = !!user && user.uid === ADMIN_UID;
+
+ $("loginBox").classList.toggle("hidden",isAdmin);
+ $("adminPanel").classList.toggle("hidden",!isAdmin);
+ $("logoutBtn").classList.toggle("hidden",!user);
+
+ $("authMessage").textContent = user
+  ? (isAdmin ? "Admin logged in." : "This account is not an admin.")
+  : "Admin access only.";
+
+ await loadJobs();
+});
+
+$("addJobBtn").addEventListener("click",async () => {
+ if (!isAdmin) return;
+
+ const title = $("jobTitle").value.trim();
+ const company = $("jobCompany").value.trim();
+ const location = $("jobLocation").value.trim();
+ const url = safeURL($("jobUrl").value.trim());
+
+ if (!title || !company || !location || url === "#") {
+  $("adminMessage").textContent =
+   "Enter all details and a valid official URL.";
+  return;
+ }
+
+ try {
+  await addDoc(collection(db,"jobs"),{
+   title,
+   company,
+   location,
+   province:$("jobProvince").value,
+   sector:$("jobSector").value,
+   category:$("jobCategory").value,
+   url,
+   status:$("jobStatus").value,
+   createdAt:serverTimestamp()
+  });
+
+  $("adminMessage").textContent = "Job added successfully.";
+
+  ["jobTitle","jobCompany","jobLocation","jobUrl"]
+   .forEach(id => $(id).value = "");
+
+  await loadJobs();
+
+ } catch(error) {
+  $("adminMessage").textContent =
+   "Could not add job: " + error.message;
+ }
+});
 </script>
+
 </body>
 </html>
