@@ -18,6 +18,7 @@ header p{color:#d9eafa}
 input,select{padding:13px;border:1px solid #dbe3ed;border-radius:9px;font-size:14px;width:100%;margin:5px 0}
 .search input{flex:1;min-width:0}
 button{background:#12a889;color:white;border:0;border-radius:9px;padding:13px;cursor:pointer;font-weight:bold;margin:5px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1050px;margin:auto;padding:18px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat,.card,.source,.admin{background:white;padding:16px;border-radius:13px;border:1px solid #e2e8f0}
@@ -33,9 +34,12 @@ h2{font-size:21px}
 .source a{color:#1769aa;font-weight:bold;text-decoration:none}
 .notice{background:#fff5dc;color:#775817;padding:13px;border-radius:10px;font-size:13px;line-height:1.5;margin:18px 0}
 .admin{margin-top:25px}
-.hidden{display:none}
+.hidden{display:none!important}
 .danger{background:#d94848}
+.secondary{background:#64748b}
+.status{font-weight:bold;font-size:13px}
 footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
+#authMessage,#adminMessage{font-size:14px;line-height:1.5}
 @media(max-width:600px){
 .jobs{grid-template-columns:1fr}
 .filters{grid-template-columns:1fr 1fr}
@@ -43,6 +47,7 @@ footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
 .stat{padding:10px;font-size:12px}
 .search{flex-wrap:wrap}
 .search button{width:100%}
+h1{font-size:28px}
 }
 </style>
 </head>
@@ -50,168 +55,185 @@ footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
 <body>
 
 <header>
-<div class="top">
-<div class="logo">NW</div>
-<strong>NAUKARI WALA 🇵🇰</strong>
-</div>
-<h1>Find Your Dream Job</h1>
-<p>Pakistan Government & Private Jobs Portal</p>
-<div class="search">
-<input id="search" placeholder="Search jobs, city or department">
-<button id="searchBtn">Search</button>
-</div>
+ <div class="top">
+  <div class="logo">NW</div>
+  <strong>NAUKARI WALA 🇵🇰</strong>
+ </div>
+
+ <h1>Find Your Dream Job</h1>
+ <p>Pakistan Government & Private Jobs Portal</p>
+
+ <div class="search">
+  <input id="search" placeholder="Search jobs, city or department">
+  <button id="searchBtn">Search</button>
+ </div>
 </header>
 
 <main>
 
-<div class="notice">
-<strong>Job verification:</strong>
-Only apply after checking the original advertisement,
-eligibility and closing date on the official website.
-</div>
+ <div class="notice">
+  <strong>Job verification:</strong>
+  Always check the original advertisement, eligibility and closing date
+  on the official website before applying.
+ </div>
 
-<div class="stats">
-<div class="stat"><strong id="total">0</strong>Listings</div>
-<div class="stat"><strong>All Pakistan</strong>Coverage</div>
-<div class="stat"><strong>24/7</strong>Job Portal</div>
-</div>
+ <div class="stats">
+  <div class="stat"><strong id="total">0</strong>Listings</div>
+  <div class="stat"><strong>All Pakistan</strong>Coverage</div>
+  <div class="stat"><strong>24/7</strong>Job Portal</div>
+ </div>
 
-<h2>Find Jobs By Location</h2>
+ <h2>Find Jobs By Location</h2>
 
-<div class="filters">
-<select id="province">
-<option value="">All Pakistan</option>
-<option>AJK</option>
-<option>Punjab</option>
-<option>Sindh</option>
-<option>KPK</option>
-<option>Balochistan</option>
-<option>Islamabad</option>
-<option>Gilgit Baltistan</option>
-</select>
+ <div class="filters">
+  <select id="province">
+   <option value="">All Pakistan</option>
+   <option>AJK</option>
+   <option>Punjab</option>
+   <option>Sindh</option>
+   <option>KPK</option>
+   <option>Balochistan</option>
+   <option>Islamabad</option>
+   <option>Gilgit Baltistan</option>
+  </select>
 
-<select id="sector">
-<option value="">All Jobs</option>
-<option>Government</option>
-<option>Private</option>
-</select>
+  <select id="sector">
+   <option value="">All Jobs</option>
+   <option>Government</option>
+   <option>Private</option>
+  </select>
 
-<select id="category">
-<option value="">All Departments</option>
-<option>Police</option>
-<option>Army</option>
-<option>Education</option>
-<option>Health</option>
-<option>Other</option>
-</select>
-</div>
+  <select id="category">
+   <option value="">All Departments</option>
+   <option>Police</option>
+   <option>Army</option>
+   <option>Education</option>
+   <option>Health</option>
+   <option>Other</option>
+  </select>
+ </div>
 
-<h2>Job Announcements</h2>
-<div class="jobs" id="jobs">Connecting to database...</div>
+ <h2>Job Announcements</h2>
+ <div class="jobs" id="jobs">Connecting to database...</div>
 
-<!-- ADMIN LOGIN -->
-<section class="admin">
-<h2>Admin Login</h2>
-<p id="authMessage">Admin access only.</p>
+ <!-- ADMIN LOGIN -->
+ <section class="admin">
+  <h2>Admin Login</h2>
+  <p id="authMessage">Admin access only.</p>
 
-<div id="loginBox">
-<input id="adminEmail" type="email" placeholder="Admin email">
-<input id="adminPassword" type="password" placeholder="Admin password">
-<button id="loginBtn">Login</button>
-</div>
+  <div id="loginBox">
+   <input id="adminEmail" type="email"
+          placeholder="Admin email" autocomplete="username">
 
-<button id="logoutBtn" class="danger hidden">Logout</button>
+   <input id="adminPassword" type="password"
+          placeholder="Admin password" autocomplete="current-password">
 
-<!-- ADMIN PANEL -->
-<div id="adminPanel" class="hidden">
-<h2>Add New Job</h2>
+   <button id="loginBtn">Login</button>
+  </div>
 
-<input id="jobTitle" placeholder="Job title">
-<input id="jobCompany" placeholder="Department / Company">
-<input id="jobLocation" placeholder="City / Location">
+  <button id="logoutBtn" class="danger hidden">Logout</button>
 
-<select id="jobProvince">
-<option value="AJK">AJK</option>
-<option value="Punjab">Punjab</option>
-<option value="Sindh">Sindh</option>
-<option value="KPK">KPK</option>
-<option value="Balochistan">Balochistan</option>
-<option value="Islamabad">Islamabad</option>
-<option value="Gilgit Baltistan">Gilgit Baltistan</option>
-</select>
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel" class="hidden">
 
-<select id="jobSector">
-<option>Government</option>
-<option>Private</option>
-</select>
+   <h2>Add New Job</h2>
 
-<select id="jobCategory">
-<option>Police</option>
-<option>Army</option>
-<option>Education</option>
-<option>Health</option>
-<option>Other</option>
-</select>
+   <input id="jobTitle" placeholder="Job title">
+   <input id="jobCompany" placeholder="Department / Company">
+   <input id="jobLocation" placeholder="City / Location">
 
-<input id="jobUrl" type="url" placeholder="Official application URL">
+   <select id="jobProvince">
+    <option value="AJK">AJK</option>
+    <option value="Punjab">Punjab</option>
+    <option value="Sindh">Sindh</option>
+    <option value="KPK">KPK</option>
+    <option value="Balochistan">Balochistan</option>
+    <option value="Islamabad">Islamabad</option>
+    <option value="Gilgit Baltistan">Gilgit Baltistan</option>
+   </select>
 
-<select id="jobStatus">
-<option value="pending">Pending approval</option>
-<option value="approved">Approved - Publish</option>
-</select>
+   <select id="jobSector">
+    <option>Government</option>
+    <option>Private</option>
+   </select>
 
-<button id="addJobBtn">Add Job</button>
-<p id="adminMessage"></p>
+   <select id="jobCategory">
+    <option>Police</option>
+    <option>Army</option>
+    <option>Education</option>
+    <option>Health</option>
+    <option>Other</option>
+   </select>
 
-<h2>Manage Jobs</h2>
-<div id="adminJobs"></div>
-</div>
-</section>
+   <input id="jobUrl" type="url"
+          placeholder="Official application URL">
 
-<h2>Official Job Websites</h2>
+   <select id="jobStatus">
+    <option value="pending">Pending approval</option>
+    <option value="approved">Approved - Publish</option>
+   </select>
 
-<div class="source">
-<a href="https://njp.gov.pk/" target="_blank" rel="noopener">National Jobs Portal ↗</a>
-<p>Federal Government Jobs</p>
-</div>
-<div class="source">
-<a href="https://www.fpsc.gov.pk/" target="_blank" rel="noopener">FPSC ↗</a>
-<p>Federal Public Service Commission</p>
-</div>
-<div class="source">
-<a href="https://www.ppsc.gop.pk/" target="_blank" rel="noopener">PPSC ↗</a>
-</div>
-<div class="source">
-<a href="https://www.spsc.gov.pk/" target="_blank" rel="noopener">SPSC ↗</a>
-</div>
-<div class="source">
-<a href="https://www.kppsc.gov.pk/" target="_blank" rel="noopener">KPPSC ↗</a>
-</div>
-<div class="source">
-<a href="https://www.bpsc.gob.pk/" target="_blank" rel="noopener">BPSC ↗</a>
-</div>
-<div class="source">
-<a href="https://ajkpsc.gov.pk/" target="_blank" rel="noopener">AJK Public Service Commission ↗</a>
-</div>
+   <button id="addJobBtn">Add Job</button>
+   <p id="adminMessage"></p>
+
+   <h2>Manage Jobs</h2>
+   <div id="adminJobs">No jobs loaded.</div>
+
+  </div>
+ </section>
+
+ <h2>Official Job Websites</h2>
+
+ <div class="source">
+  <a href="https://njp.gov.pk/" target="_blank" rel="noopener">National Jobs Portal ↗</a>
+  <p>Federal Government Jobs</p>
+ </div>
+
+ <div class="source">
+  <a href="https://www.fpsc.gov.pk/" target="_blank" rel="noopener">FPSC ↗</a>
+  <p>Federal Public Service Commission</p>
+ </div>
+
+ <div class="source">
+  <a href="https://www.ppsc.gop.pk/" target="_blank" rel="noopener">PPSC ↗</a>
+ </div>
+
+ <div class="source">
+  <a href="https://www.spsc.gov.pk/" target="_blank" rel="noopener">SPSC ↗</a>
+ </div>
+
+ <div class="source">
+  <a href="https://www.kppsc.gov.pk/" target="_blank" rel="noopener">KPPSC ↗</a>
+ </div>
+
+ <div class="source">
+  <a href="https://www.bpsc.gob.pk/" target="_blank" rel="noopener">BPSC ↗</a>
+ </div>
+
+ <div class="source">
+  <a href="https://ajkpsc.gov.pk/" target="_blank" rel="noopener">AJK Public Service Commission ↗</a>
+ </div>
 
 </main>
 
 <footer>
-© 2026 Naukari Wala Pakistan<br>
-Find Jobs • Build Your Future
+ © 2026 Naukari Wala Pakistan<br>
+ Find Jobs • Build Your Future
 </footer>
 
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+// FIREBASE SDK
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
  getAuth,
  signInWithEmailAndPassword,
  onAuthStateChanged,
  signOut
-} from
-"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
  getFirestore,
@@ -221,12 +243,13 @@ import {
  where,
  addDoc,
  deleteDoc,
+ updateDoc,
  doc,
  serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-// YOUR FIREBASE CONFIG
+// FIREBASE CONFIG
 const firebaseConfig = {
  apiKey: "AIzaSyA_zcqvx_tBAXUkED_h2l3u-WGSyHKXf4M",
  authDomain: "ejaz-gallery.firebaseapp.com",
@@ -237,8 +260,10 @@ const firebaseConfig = {
  measurementId: "G-CRBZJNHNWK"
 };
 
+// YOUR ADMIN UID
 const ADMIN_UID = "zyAYt4IgjHWXY0EbHX8qH7MR85F3";
 
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -248,13 +273,18 @@ const $ = id => document.getElementById(id);
 let isAdmin = false;
 let allJobs = [];
 
+// HTML SAFETY
 function escapeHTML(value) {
- return String(value || "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  })[c]);
 }
 
+// CHECK URL
 function safeURL(value) {
  try {
   const url = new URL(value);
@@ -265,6 +295,7 @@ function safeURL(value) {
  }
 }
 
+// LOAD FIRESTORE JOBS
 async function loadJobs() {
  const container = $("jobs");
  container.textContent = "Loading jobs...";
@@ -283,20 +314,24 @@ async function loadJobs() {
   }
 
   allJobs = snapshot.docs.map(d => ({
-   id:d.id, ...d.data()
+   id:d.id,
+   ...d.data()
   }));
 
   showJobs();
 
-  if (isAdmin) showAdminJobs();
+  if (isAdmin) {
+   showAdminJobs();
+  }
 
  } catch(error) {
-  console.error(error);
+  console.error("Firestore error:",error);
   container.textContent =
-   "Could not load jobs. Check Firebase Rules and connection.";
+   "Database error: " + error.message;
  }
 }
 
+// PUBLIC JOB DISPLAY
 function showJobs() {
  const search = $("search").value.trim().toLowerCase();
  const province = $("province").value;
@@ -304,8 +339,13 @@ function showJobs() {
  const category = $("category").value;
 
  const filtered = allJobs.filter(job =>
-  [job.title,job.company,job.location,job.category]
-   .join(" ").toLowerCase().includes(search) &&
+  [
+   job.title,
+   job.company,
+   job.location,
+   job.category
+  ].join(" ").toLowerCase().includes(search) &&
+
   (!province || job.province === province) &&
   (!sector || job.sector === sector) &&
   (!category || job.category === category)
@@ -316,14 +356,17 @@ function showJobs() {
  $("jobs").innerHTML = filtered.length
   ? filtered.map(job => `
    <div class="card">
-    <span class="tag">${escapeHTML(job.sector)}</span>
+    <span class="tag">${escapeHTML(job.sector || "Job")}</span>
+
     <h3>${escapeHTML(job.title)}</h3>
+
     <div class="meta">
      ${escapeHTML(job.company)}<br>
      Location: ${escapeHTML(job.location)}<br>
      Province: ${escapeHTML(job.province)}<br>
      Category: ${escapeHTML(job.category)}
     </div>
+
     <a class="apply"
        href="${escapeHTML(safeURL(job.url))}"
        target="_blank" rel="noopener">
@@ -333,57 +376,207 @@ function showJobs() {
   `).join("")
   : "<div class='card'>No approved jobs available yet.</div>";
 }
- 
+
+// ADMIN JOB MANAGEMENT
 function showAdminJobs() {
- $("adminJobs").innerHTML = allJobs.length
+ const container = $("adminJobs");
+
+ container.innerHTML = allJobs.length
   ? allJobs.map(job => `
    <div class="card">
     <strong>${escapeHTML(job.title)}</strong>
+
     <p>${escapeHTML(job.company)}</p>
-    <p>Status: ${escapeHTML(job.status)}</p>
+
+    <p class="status">
+     Status: ${escapeHTML(job.status)}
+    </p>
 
     <button class="approveJob" data-id="${escapeHTML(job.id)}">
-      Approve
+     Approve
     </button>
 
     <button class="rejectJob danger" data-id="${escapeHTML(job.id)}">
-      Reject
+     Reject
     </button>
 
     <button class="deleteJob danger" data-id="${escapeHTML(job.id)}">
-      Delete
+     Delete
     </button>
    </div>
   `).join("")
   : "No jobs added yet.";
 
- document.querySelectorAll(".approveJob").forEach(button => {
-  button.onclick = () => updateJobStatus(button.dataset.id,"approved");
+ container.querySelectorAll(".approveJob").forEach(button => {
+  button.addEventListener("click",() =>
+   updateJobStatus(button.dataset.id,"approved")
+  );
  });
 
- document.querySelectorAll(".rejectJob").forEach(button => {
-  button.onclick = () => updateJobStatus(button.dataset.id,"rejected");
+ container.querySelectorAll(".rejectJob").forEach(button => {
+  button.addEventListener("click",() =>
+   updateJobStatus(button.dataset.id,"rejected")
+  );
  });
 
- document.querySelectorAll(".deleteJob").forEach(button => {
-  button.onclick = async () => {
-   if (!confirm("Delete this job?")) return;
-   await deleteDoc(doc(db,"jobs",button.dataset.id));
-   await loadJobs();
-  };
+ container.querySelectorAll(".deleteJob").forEach(button => {
+  button.addEventListener("click",async () => {
+   if (!isAdmin) return;
+
+   if (!confirm("Are you sure you want to delete this job?")) return;
+
+   try {
+    await deleteDoc(doc(db,"jobs",button.dataset.id));
+    $("adminMessage").textContent = "Job deleted successfully.";
+    await loadJobs();
+   } catch(error) {
+    $("adminMessage").textContent = error.message;
+   }
+  });
  });
 }
 
+// UPDATE JOB STATUS
 async function updateJobStatus(id,status) {
  if (!isAdmin) return;
+
  try {
-  const { updateDoc } = await import(
-   "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js"
-  );
-  await updateDoc(doc(db,"jobs",id),{status});
-  $("adminMessage").textContent = "Job status updated.";
+  await updateDoc(doc(db,"jobs",id),{
+   status:status
+  });
+
+  $("adminMessage").textContent =
+   "Job status changed to " + status;
+
   await loadJobs();
+
  } catch(error) {
-  $("adminMessage").textContent = error.message;
+  $("adminMessage").textContent =
+   "Update failed: " + error.message;
  }
 }
+
+// ADMIN LOGIN
+$("loginBtn").addEventListener("click",async () => {
+ const email = $("adminEmail").value.trim();
+ const password = $("adminPassword").value;
+
+ if (!email || !password) {
+  $("authMessage").textContent =
+   "Please enter your email and password.";
+  return;
+ }
+
+ $("loginBtn").disabled = true;
+ $("authMessage").textContent = "Logging in...";
+
+ try {
+  const result = await signInWithEmailAndPassword(
+   auth,email,password
+  );
+
+  if (result.user.uid !== ADMIN_UID) {
+   await signOut(auth);
+   $("authMessage").textContent =
+    "This account is not authorized as Admin.";
+  }
+
+ } catch(error) {
+  console.error(error);
+  $("authMessage").textContent =
+   error.code + ": " + error.message;
+ } finally {
+  $("loginBtn").disabled = false;
+ }
+});
+
+// AUTHENTICATION STATE
+onAuthStateChanged(auth,async user => {
+ isAdmin = !!user && user.uid === ADMIN_UID;
+
+ $("loginBox").classList.toggle("hidden",!!user);
+ $("adminPanel").classList.toggle("hidden",!isAdmin);
+ $("logoutBtn").classList.toggle("hidden",!user);
+
+ if (!user) {
+  $("authMessage").textContent = "Admin access only.";
+ } else if (isAdmin) {
+  $("authMessage").textContent = "Admin logged in successfully.";
+ } else {
+  $("authMessage").textContent =
+   "This account is not an Admin account.";
+ }
+
+ await loadJobs();
+});
+
+// LOGOUT
+$("logoutBtn").addEventListener("click",async () => {
+ try {
+  await signOut(auth);
+  $("authMessage").textContent = "Logged out.";
+ } catch(error) {
+  $("authMessage").textContent = error.message;
+ }
+});
+
+// ADD JOB
+$("addJobBtn").addEventListener("click",async () => {
+ if (!isAdmin) return;
+
+ const title = $("jobTitle").value.trim();
+ const company = $("jobCompany").value.trim();
+ const location = $("jobLocation").value.trim();
+ const url = safeURL($("jobUrl").value.trim());
+
+ if (!title || !company || !location || url === "#") {
+  $("adminMessage").textContent =
+   "Please enter all details and a valid official URL.";
+  return;
+ }
+
+ $("addJobBtn").disabled = true;
+
+ try {
+  await addDoc(collection(db,"jobs"),{
+   title:title,
+   company:company,
+   location:location,
+   province:$("jobProvince").value,
+   sector:$("jobSector").value,
+   category:$("jobCategory").value,
+   url:url,
+   status:$("jobStatus").value,
+   createdAt:serverTimestamp()
+  });
+
+  $("adminMessage").textContent =
+   "Job added successfully.";
+
+  [
+   "jobTitle",
+   "jobCompany",
+   "jobLocation",
+   "jobUrl"
+  ].forEach(id => $(id).value = "");
+
+  await loadJobs();
+
+ } catch(error) {
+  $("adminMessage").textContent =
+   "Could not add job: " + error.message;
+ } finally {
+  $("addJobBtn").disabled = false;
+ }
+});
+
+// SEARCH AND FILTER EVENTS
+$("searchBtn").addEventListener("click",showJobs);
+$("search").addEventListener("input",showJobs);
+$("province").addEventListener("change",showJobs);
+$("sector").addEventListener("change",showJobs);
+$("category").addEventListener("change",showJobs);
+
+</script>
+</body>
+</html>
