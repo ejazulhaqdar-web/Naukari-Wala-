@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a43">
+<meta name="description" content="Naukari Wala Pakistan - Government and Private Jobs Portal">
 <title>Naukari Wala | Pakistan Jobs</title>
 
 <style>
@@ -15,7 +16,7 @@ header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:25
 h1{font-size:32px;margin:35px 0 10px}
 header p{color:#d9eafa}
 .search{display:flex;gap:8px;margin-top:20px}
-input,select{padding:13px;border:1px solid #dbe3ed;border-radius:9px;font-size:14px;width:100%;margin:5px 0}
+input,select{padding:13px;border:1px solid #dbe3ed;border-radius:9px;font-size:14px;width:100%;margin:5px 0;background:white}
 .search input{flex:1;min-width:0}
 button{background:#12a889;color:white;border:0;border-radius:9px;padding:13px;cursor:pointer;font-weight:bold;margin:5px 0}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -26,9 +27,9 @@ main{max-width:1050px;margin:auto;padding:18px}
 .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
 h2{font-size:21px}
 .jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card h3{margin:12px 0 5px}
+.card h3{margin:12px 0 5px;overflow-wrap:anywhere}
 .tag{display:inline-block;background:#e5f2ff;color:#1769aa;padding:6px 9px;border-radius:20px;font-size:11px}
-.meta{font-size:13px;color:#64748b;line-height:1.8}
+.meta{font-size:13px;color:#64748b;line-height:1.8;overflow-wrap:anywhere}
 .apply{display:inline-block;background:#1769aa;color:white;text-decoration:none;padding:10px 13px;border-radius:8px;font-size:12px;margin-top:10px}
 .source{margin-top:12px}
 .source a{color:#1769aa;font-weight:bold;text-decoration:none}
@@ -39,7 +40,9 @@ h2{font-size:21px}
 .secondary{background:#64748b}
 .status{font-weight:bold;font-size:13px}
 footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
-#authMessage,#adminMessage{font-size:14px;line-height:1.5}
+#authMessage,#adminMessage{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.admin-actions{display:flex;flex-wrap:wrap;gap:5px}
+.empty{background:white;padding:20px;border-radius:12px;color:#64748b}
 @media(max-width:600px){
 .jobs{grid-template-columns:1fr}
 .filters{grid-template-columns:1fr 1fr}
@@ -59,179 +62,135 @@ h1{font-size:28px}
   <div class="logo">NW</div>
   <strong>NAUKARI WALA 🇵🇰</strong>
  </div>
-
  <h1>Find Your Dream Job</h1>
  <p>Pakistan Government & Private Jobs Portal</p>
-
  <div class="search">
   <input id="search" placeholder="Search jobs, city or department">
-  <button id="searchBtn">Search</button>
+  <button id="searchBtn" type="button">Search</button>
  </div>
 </header>
 
 <main>
 
- <div class="notice">
-  <strong>Job verification:</strong>
-  Always check the original advertisement, eligibility and closing date
-  on the official website before applying.
- </div>
+<div class="notice">
+<strong>Job verification:</strong>
+Always check the original advertisement, eligibility and closing date on the official website before applying.
+</div>
 
- <div class="stats">
-  <div class="stat"><strong id="total">0</strong>Listings</div>
-  <div class="stat"><strong>All Pakistan</strong>Coverage</div>
-  <div class="stat"><strong>24/7</strong>Job Portal</div>
- </div>
+<div class="stats">
+ <div class="stat"><strong id="total">0</strong>Listings</div>
+ <div class="stat"><strong>All Pakistan</strong>Coverage</div>
+ <div class="stat"><strong>24/7</strong>Job Portal</div>
+</div>
 
- <h2>Find Jobs By Location</h2>
+<h2>Find Jobs By Location</h2>
 
- <div class="filters">
-  <select id="province">
-   <option value="">All Pakistan</option>
-   <option>AJK</option>
-   <option>Punjab</option>
-   <option>Sindh</option>
-   <option>KPK</option>
-   <option>Balochistan</option>
-   <option>Islamabad</option>
-   <option>Gilgit Baltistan</option>
-  </select>
+<div class="filters">
+<select id="province">
+<option value="">All Pakistan</option>
+<option>AJK</option><option>Punjab</option><option>Sindh</option>
+<option>KPK</option><option>Balochistan</option>
+<option>Islamabad</option><option>Gilgit Baltistan</option>
+</select>
 
-  <select id="sector">
-   <option value="">All Jobs</option>
-   <option>Government</option>
-   <option>Private</option>
-  </select>
+<select id="sector">
+<option value="">All Jobs</option>
+<option>Government</option><option>Private</option>
+</select>
 
-  <select id="category">
-   <option value="">All Departments</option>
-   <option>Police</option>
-   <option>Army</option>
-   <option>Education</option>
-   <option>Health</option>
-   <option>Other</option>
-  </select>
- </div>
+<select id="category">
+<option value="">All Departments</option>
+<option>Police</option><option>Army</option>
+<option>Education</option><option>Health</option><option>Other</option>
+</select>
+</div>
 
- <h2>Job Announcements</h2>
- <div class="jobs" id="jobs">Connecting to database...</div>
+<h2>Job Announcements</h2>
+<div class="jobs" id="jobs">
+ <div class="empty">Connecting to database...</div>
+</div>
 
- <!-- ADMIN LOGIN -->
- <section class="admin">
-  <h2>Admin Login</h2>
-  <p id="authMessage">Admin access only.</p>
+<section class="admin">
+<h2>Admin Login</h2>
+<p id="authMessage">Admin access only.</p>
 
-  <div id="loginBox">
-   <input id="adminEmail" type="email"
-          placeholder="Admin email" autocomplete="username">
+<div id="loginBox">
+<input id="adminEmail" type="email" placeholder="Admin email" autocomplete="username">
+<input id="adminPassword" type="password" placeholder="Admin password" autocomplete="current-password">
+<button id="loginBtn" type="button">Login</button>
+</div>
 
-   <input id="adminPassword" type="password"
-          placeholder="Admin password" autocomplete="current-password">
+<button id="logoutBtn" class="danger hidden" type="button">Logout</button>
 
-   <button id="loginBtn">Login</button>
-  </div>
+<div id="adminPanel" class="hidden">
 
-  <button id="logoutBtn" class="danger hidden">Logout</button>
+<h2>Add New Job</h2>
 
-  <!-- ADMIN PANEL -->
-  <div id="adminPanel" class="hidden">
+<input id="jobTitle" placeholder="Job title" maxlength="150">
+<input id="jobCompany" placeholder="Department / Company" maxlength="150">
+<input id="jobLocation" placeholder="City / Location" maxlength="150">
 
-   <h2>Add New Job</h2>
+<select id="jobProvince">
+<option value="AJK">AJK</option>
+<option>Punjab</option><option>Sindh</option><option>KPK</option>
+<option>Balochistan</option><option>Islamabad</option>
+<option>Gilgit Baltistan</option>
+</select>
 
-   <input id="jobTitle" placeholder="Job title">
-   <input id="jobCompany" placeholder="Department / Company">
-   <input id="jobLocation" placeholder="City / Location">
+<select id="jobSector">
+<option>Government</option><option>Private</option>
+</select>
 
-   <select id="jobProvince">
-    <option value="AJK">AJK</option>
-    <option value="Punjab">Punjab</option>
-    <option value="Sindh">Sindh</option>
-    <option value="KPK">KPK</option>
-    <option value="Balochistan">Balochistan</option>
-    <option value="Islamabad">Islamabad</option>
-    <option value="Gilgit Baltistan">Gilgit Baltistan</option>
-   </select>
+<select id="jobCategory">
+<option>Police</option><option>Army</option>
+<option>Education</option><option>Health</option><option>Other</option>
+</select>
 
-   <select id="jobSector">
-    <option>Government</option>
-    <option>Private</option>
-   </select>
+<input id="jobUrl" type="url" placeholder="Official application URL">
 
-   <select id="jobCategory">
-    <option>Police</option>
-    <option>Army</option>
-    <option>Education</option>
-    <option>Health</option>
-    <option>Other</option>
-   </select>
+<select id="jobStatus">
+<option value="pending">Pending approval</option>
+<option value="approved">Approved - Publish</option>
+</select>
 
-   <input id="jobUrl" type="url"
-          placeholder="Official application URL">
+<button id="addJobBtn" type="button">Add Job</button>
+<p id="adminMessage"></p>
 
-   <select id="jobStatus">
-    <option value="pending">Pending approval</option>
-    <option value="approved">Approved - Publish</option>
-   </select>
+<h2>Manage Jobs</h2>
+<div id="adminJobs">Loading admin jobs...</div>
 
-   <button id="addJobBtn">Add Job</button>
-   <p id="adminMessage"></p>
+</div>
+</section>
 
-   <h2>Manage Jobs</h2>
-   <div id="adminJobs">No jobs loaded.</div>
+<h2>Official Job Websites</h2>
 
-  </div>
- </section>
-
- <h2>Official Job Websites</h2>
-
- <div class="source">
-  <a href="https://njp.gov.pk/" target="_blank" rel="noopener">National Jobs Portal ↗</a>
-  <p>Federal Government Jobs</p>
- </div>
-
- <div class="source">
-  <a href="https://www.fpsc.gov.pk/" target="_blank" rel="noopener">FPSC ↗</a>
-  <p>Federal Public Service Commission</p>
- </div>
-
- <div class="source">
-  <a href="https://www.ppsc.gop.pk/" target="_blank" rel="noopener">PPSC ↗</a>
- </div>
-
- <div class="source">
-  <a href="https://www.spsc.gov.pk/" target="_blank" rel="noopener">SPSC ↗</a>
- </div>
-
- <div class="source">
-  <a href="https://www.kppsc.gov.pk/" target="_blank" rel="noopener">KPPSC ↗</a>
- </div>
-
- <div class="source">
-  <a href="https://www.bpsc.gob.pk/" target="_blank" rel="noopener">BPSC ↗</a>
- </div>
-
- <div class="source">
-  <a href="https://ajkpsc.gov.pk/" target="_blank" rel="noopener">AJK Public Service Commission ↗</a>
- </div>
+<div class="source"><a href="https://njp.gov.pk/" target="_blank" rel="noopener">National Jobs Portal ↗</a><p>Federal Government Jobs</p></div>
+<div class="source"><a href="https://www.fpsc.gov.pk/" target="_blank" rel="noopener">FPSC ↗</a><p>Federal Public Service Commission</p></div>
+<div class="source"><a href="https://www.ppsc.gop.pk/" target="_blank" rel="noopener">PPSC ↗</a></div>
+<div class="source"><a href="https://www.spsc.gov.pk/" target="_blank" rel="noopener">SPSC ↗</a></div>
+<div class="source"><a href="https://www.kppsc.gov.pk/" target="_blank" rel="noopener">KPPSC ↗</a></div>
+<div class="source"><a href="https://www.bpsc.gob.pk/" target="_blank" rel="noopener">BPSC ↗</a></div>
+<div class="source"><a href="https://ajkpsc.gov.pk/" target="_blank" rel="noopener">AJK Public Service Commission ↗</a></div>
 
 </main>
 
 <footer>
- © 2026 Naukari Wala Pakistan<br>
- Find Jobs • Build Your Future
+© 2026 Naukari Wala Pakistan<br>
+Find Jobs • Build Your Future
 </footer>
 
 <script type="module">
 
-// FIREBASE SDK
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
  getAuth,
  signInWithEmailAndPassword,
  onAuthStateChanged,
- signOut
+ signOut,
+ setPersistence,
+ browserLocalPersistence
 }
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
@@ -249,33 +208,38 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-// FIREBASE CONFIG
+/* FIREBASE CONFIG */
+
 const firebaseConfig = {
- apiKey: "AIzaSyA_zcqvx_tBAXUkED_h2l3u-WGSyHKXf4M",
- authDomain: "ejaz-gallery.firebaseapp.com",
- projectId: "ejaz-gallery",
- storageBucket: "ejaz-gallery.firebasestorage.app",
- messagingSenderId: "935204797810",
- appId: "1:935204797810:web:b61579906502417f88b1eb",
- measurementId: "G-CRBZJNHNWK"
+ apiKey:"AIzaSyA_zcqvx_tBAXUkED_h2l3u-WGSyHKXf4M",
+ authDomain:"ejaz-gallery.firebaseapp.com",
+ projectId:"ejaz-gallery",
+ storageBucket:"ejaz-gallery.firebasestorage.app",
+ messagingSenderId:"935204797810",
+ appId:"1:935204797810:web:b61579906502417f88b1eb",
+ measurementId:"G-CRBZJNHNWK"
 };
 
-// YOUR ADMIN UID
+/* ADMIN UID */
+
 const ADMIN_UID = "zyAYt4IgjHWXY0EbHX8qH7MR85F3";
 
-// INITIALIZE FIREBASE
+/* INITIALIZE */
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const $ = id => document.getElementById(id);
 
 let isAdmin = false;
-let allJobs = [];
+let approvedJobs = [];
+let managedJobs = [];
+let busy = false;
 
-// HTML SAFETY
-function escapeHTML(value) {
- return String(value ?? "").replace(/[&<>"']/g, c => ({
+/* SAFE HTML */
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
@@ -284,298 +248,356 @@ function escapeHTML(value) {
  })[c]);
 }
 
-// CHECK URL
-function safeURL(value) {
- try {
-  const url = new URL(value);
-  return ["https:","http:"].includes(url.protocol)
-   ? url.href : "#";
- } catch {
-  return "#";
+/* SAFE URL */
+
+function safeURL(value){
+ try{
+  const u = new URL(value);
+  return ["https:","http:"].includes(u.protocol) ? u.href : "";
+ }catch{
+  return "";
  }
 }
 
-// LOAD FIRESTORE JOBS
-async function loadJobs() {
- const container = $("jobs");
- container.textContent = "Loading jobs...";
+/* ERROR MESSAGE */
 
- try {
-  let snapshot;
+function friendlyError(error){
+ const messages = {
+  "auth/invalid-credential":"Incorrect email or password.",
+  "auth/user-not-found":"Admin account not found.",
+  "auth/wrong-password":"Incorrect password.",
+  "auth/invalid-email":"Invalid email address.",
+  "auth/too-many-requests":"Too many attempts. Please try later.",
+  "auth/network-request-failed":"Internet connection problem.",
+  "permission-denied":"Firestore permission denied. Check Security Rules.",
+  "unavailable":"Firebase service temporarily unavailable."
+ };
+ return messages[error.code] || error.message || "Something went wrong.";
+}
 
-  if (isAdmin) {
-   snapshot = await getDocs(collection(db,"jobs"));
-  } else {
-   const approvedQuery = query(
-    collection(db,"jobs"),
-    where("status","==","approved")
-   );
-   snapshot = await getDocs(approvedQuery);
-  }
+/* LOAD PUBLIC APPROVED JOBS */
 
-  allJobs = snapshot.docs.map(d => ({
-   id:d.id,
-   ...d.data()
+async function loadPublicJobs(){
+ try{
+  const q = query(
+   collection(db,"jobs"),
+   where("status","==","approved")
+  );
+
+  const snap = await getDocs(q);
+
+  approvedJobs = snap.docs.map(d=>({
+   id:d.id,...d.data()
   }));
 
   showJobs();
 
-  if (isAdmin) {
-   showAdminJobs();
-  }
-
- } catch(error) {
-  console.error("Firestore error:",error);
-  container.textContent =
-   "Database error: " + error.message;
+ }catch(error){
+  console.error(error);
+  $("jobs").innerHTML =
+   `<div class="empty">Could not load jobs: ${escapeHTML(friendlyError(error))}</div>`;
+  $("total").textContent = "0";
  }
 }
 
-// PUBLIC JOB DISPLAY
-function showJobs() {
+/* LOAD ADMIN JOBS */
+
+async function loadAdminJobs(){
+ if(!isAdmin) return;
+
+ try{
+  const snap = await getDocs(collection(db,"jobs"));
+
+  managedJobs = snap.docs.map(d=>({
+   id:d.id,...d.data()
+  }));
+
+  showAdminJobs();
+
+ }catch(error){
+  $("adminJobs").textContent = friendlyError(error);
+ }
+}
+
+/* DISPLAY PUBLIC JOBS */
+
+function showJobs(){
  const search = $("search").value.trim().toLowerCase();
  const province = $("province").value;
  const sector = $("sector").value;
  const category = $("category").value;
 
- const filtered = allJobs.filter(job =>
-  [
-   job.title,
-   job.company,
-   job.location,
-   job.category
-  ].join(" ").toLowerCase().includes(search) &&
+ const filtered = approvedJobs.filter(job=>{
+  const text = [
+   job.title,job.company,job.location,
+   job.category,job.province
+  ].join(" ").toLowerCase();
 
-  (!province || job.province === province) &&
-  (!sector || job.sector === sector) &&
-  (!category || job.category === category)
- );
+  return text.includes(search) &&
+   (!province || job.province === province) &&
+   (!sector || job.sector === sector) &&
+   (!category || job.category === category);
+ });
 
  $("total").textContent = filtered.length;
 
- $("jobs").innerHTML = filtered.length
-  ? filtered.map(job => `
-   <div class="card">
-    <span class="tag">${escapeHTML(job.sector || "Job")}</span>
-
-    <h3>${escapeHTML(job.title)}</h3>
-
-    <div class="meta">
-     ${escapeHTML(job.company)}<br>
-     Location: ${escapeHTML(job.location)}<br>
-     Province: ${escapeHTML(job.province)}<br>
-     Category: ${escapeHTML(job.category)}
-    </div>
-
-    <a class="apply"
-       href="${escapeHTML(safeURL(job.url))}"
-       target="_blank" rel="noopener">
-       Official Apply Link ↗
-    </a>
-   </div>
-  `).join("")
-  : "<div class='card'>No approved jobs available yet.</div>";
-}
-
-// ADMIN JOB MANAGEMENT
-function showAdminJobs() {
- const container = $("adminJobs");
-
- container.innerHTML = allJobs.length
-  ? allJobs.map(job => `
-   <div class="card">
-    <strong>${escapeHTML(job.title)}</strong>
-
-    <p>${escapeHTML(job.company)}</p>
-
-    <p class="status">
-     Status: ${escapeHTML(job.status)}
-    </p>
-
-    <button class="approveJob" data-id="${escapeHTML(job.id)}">
-     Approve
-    </button>
-
-    <button class="rejectJob danger" data-id="${escapeHTML(job.id)}">
-     Reject
-    </button>
-
-    <button class="deleteJob danger" data-id="${escapeHTML(job.id)}">
-     Delete
-    </button>
-   </div>
-  `).join("")
-  : "No jobs added yet.";
-
- container.querySelectorAll(".approveJob").forEach(button => {
-  button.addEventListener("click",() =>
-   updateJobStatus(button.dataset.id,"approved")
-  );
- });
-
- container.querySelectorAll(".rejectJob").forEach(button => {
-  button.addEventListener("click",() =>
-   updateJobStatus(button.dataset.id,"rejected")
-  );
- });
-
- container.querySelectorAll(".deleteJob").forEach(button => {
-  button.addEventListener("click",async () => {
-   if (!isAdmin) return;
-
-   if (!confirm("Are you sure you want to delete this job?")) return;
-
-   try {
-    await deleteDoc(doc(db,"jobs",button.dataset.id));
-    $("adminMessage").textContent = "Job deleted successfully.";
-    await loadJobs();
-   } catch(error) {
-    $("adminMessage").textContent = error.message;
-   }
-  });
- });
-}
-
-// UPDATE JOB STATUS
-async function updateJobStatus(id,status) {
- if (!isAdmin) return;
-
- try {
-  await updateDoc(doc(db,"jobs",id),{
-   status:status
-  });
-
-  $("adminMessage").textContent =
-   "Job status changed to " + status;
-
-  await loadJobs();
-
- } catch(error) {
-  $("adminMessage").textContent =
-   "Update failed: " + error.message;
- }
-}
-
-// ADMIN LOGIN
-$("loginBtn").addEventListener("click",async () => {
- const email = $("adminEmail").value.trim();
- const password = $("adminPassword").value;
-
- if (!email || !password) {
-  $("authMessage").textContent =
-   "Please enter your email and password.";
+ if(!filtered.length){
+  $("jobs").innerHTML =
+   `<div class="empty">No approved jobs available yet.</div>`;
   return;
  }
 
- $("loginBtn").disabled = true;
- $("authMessage").textContent = "Logging in...";
+ $("jobs").innerHTML = filtered.map(job=>{
+  const url = safeURL(job.url);
 
- try {
-  const result = await signInWithEmailAndPassword(
-   auth,email,password
-  );
+  return `
+  <div class="card">
+   <span class="tag">${escapeHTML(job.sector || "Job")}</span>
+   <h3>${escapeHTML(job.title)}</h3>
+   <div class="meta">
+    ${escapeHTML(job.company)}<br>
+    Location: ${escapeHTML(job.location)}<br>
+    Province: ${escapeHTML(job.province)}<br>
+    Category: ${escapeHTML(job.category)}
+   </div>
+   ${url
+    ? `<a class="apply" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Official Apply Link ↗</a>`
+    : `<span class="meta">Application link unavailable</span>`
+   }
+  </div>`;
+ }).join("");
+}
 
-  if (result.user.uid !== ADMIN_UID) {
+/* ADMIN DISPLAY */
+
+function showAdminJobs(){
+ if(!isAdmin) return;
+
+ const container = $("adminJobs");
+
+ if(!managedJobs.length){
+  container.innerHTML = `<div class="empty">No jobs added yet.</div>`;
+  return;
+ }
+
+ container.innerHTML = managedJobs.map(job=>`
+  <div class="card">
+   <strong>${escapeHTML(job.title)}</strong>
+   <p>${escapeHTML(job.company)}</p>
+   <p class="status">Status: ${escapeHTML(job.status)}</p>
+
+   <div class="admin-actions">
+    <button type="button" data-action="approve" data-id="${escapeHTML(job.id)}">Approve</button>
+    <button type="button" class="secondary" data-action="reject" data-id="${escapeHTML(job.id)}">Reject</button>
+    <button type="button" class="danger" data-action="delete" data-id="${escapeHTML(job.id)}">Delete</button>
+   </div>
+  </div>
+ `).join("");
+}
+
+/* ADMIN ACTIONS */
+
+$("adminJobs").addEventListener("click",async event=>{
+ const button = event.target.closest("button[data-action]");
+ if(!button || !isAdmin || busy) return;
+
+ const id = button.dataset.id;
+ const action = button.dataset.action;
+
+ if(action === "delete"){
+  if(!confirm("Are you sure you want to delete this job?")) return;
+
+  try{
+   busy = true;
+   await deleteDoc(doc(db,"jobs",id));
+   $("adminMessage").textContent = "Job deleted successfully.";
+   await refreshJobs();
+  }catch(error){
+   $("adminMessage").textContent = friendlyError(error);
+  }finally{
+   busy = false;
+  }
+  return;
+ }
+
+ if(action === "approve" || action === "reject"){
+  try{
+   busy = true;
+   const status = action === "approve" ? "approved" : "rejected";
+
+   await updateDoc(doc(db,"jobs",id),{
+    status:status
+   });
+
+   $("adminMessage").textContent = "Job status updated: " + status;
+   await refreshJobs();
+
+  }catch(error){
+   $("adminMessage").textContent = friendlyError(error);
+  }finally{
+   busy = false;
+  }
+ }
+});
+
+/* REFRESH BOTH LISTS */
+
+async function refreshJobs(){
+ await loadPublicJobs();
+ if(isAdmin) await loadAdminJobs();
+}
+
+/* LOGIN */
+
+$("loginBtn").addEventListener("click",async()=>{
+ if(busy) return;
+
+ const email = $("adminEmail").value.trim();
+ const password = $("adminPassword").value;
+
+ if(!email || !password){
+  $("authMessage").textContent = "Enter your email and password.";
+  return;
+ }
+
+ try{
+  busy = true;
+  $("loginBtn").disabled = true;
+  $("authMessage").textContent = "Signing in...";
+
+  const result = await signInWithEmailAndPassword(auth,email,password);
+
+  if(result.user.uid !== ADMIN_UID){
    await signOut(auth);
-   $("authMessage").textContent =
-    "This account is not authorized as Admin.";
+   $("authMessage").textContent = "Access denied. This is not the authorized Admin account.";
+  }else{
+   $("authMessage").textContent = "Login successful.";
   }
 
- } catch(error) {
+ }catch(error){
   console.error(error);
-  $("authMessage").textContent =
-   error.code + ": " + error.message;
- } finally {
+  $("authMessage").textContent = friendlyError(error);
+ }finally{
+  busy = false;
   $("loginBtn").disabled = false;
  }
 });
 
-// AUTHENTICATION STATE
-onAuthStateChanged(auth,async user => {
+/* ENTER KEY LOGIN */
+
+["adminEmail","adminPassword"].forEach(id=>{
+ $(id).addEventListener("keydown",event=>{
+  if(event.key === "Enter") $("loginBtn").click();
+ });
+});
+
+/* AUTH STATE */
+
+onAuthStateChanged(auth,async user=>{
  isAdmin = !!user && user.uid === ADMIN_UID;
 
- $("loginBox").classList.toggle("hidden",!!user);
+ if(user && !isAdmin){
+  $("authMessage").textContent = "Unauthorized account. Signing out...";
+  try{await signOut(auth)}catch(error){console.error(error)}
+  return;
+ }
+
+ $("loginBox").classList.toggle("hidden",isAdmin);
  $("adminPanel").classList.toggle("hidden",!isAdmin);
- $("logoutBtn").classList.toggle("hidden",!user);
+ $("logoutBtn").classList.toggle("hidden",!isAdmin);
 
- if (!user) {
-  $("authMessage").textContent = "Admin access only.";
- } else if (isAdmin) {
-  $("authMessage").textContent = "Admin logged in successfully.";
- } else {
-  $("authMessage").textContent =
-   "This account is not an Admin account.";
- }
+ $("authMessage").textContent = isAdmin
+  ? "Admin logged in successfully."
+  : "Admin access only.";
 
- await loadJobs();
+ await refreshJobs();
 });
 
-// LOGOUT
-$("logoutBtn").addEventListener("click",async () => {
- try {
+/* LOGOUT */
+
+$("logoutBtn").addEventListener("click",async()=>{
+ try{
   await signOut(auth);
-  $("authMessage").textContent = "Logged out.";
- } catch(error) {
-  $("authMessage").textContent = error.message;
+  $("authMessage").textContent = "Logged out successfully.";
+ }catch(error){
+  $("authMessage").textContent = friendlyError(error);
  }
 });
 
-// ADD JOB
-$("addJobBtn").addEventListener("click",async () => {
- if (!isAdmin) return;
+/* ADD JOB */
+
+$("addJobBtn").addEventListener("click",async()=>{
+ if(!isAdmin || busy) return;
 
  const title = $("jobTitle").value.trim();
  const company = $("jobCompany").value.trim();
  const location = $("jobLocation").value.trim();
  const url = safeURL($("jobUrl").value.trim());
 
- if (!title || !company || !location || url === "#") {
+ if(!title || !company || !location || !url){
   $("adminMessage").textContent =
-   "Please enter all details and a valid official URL.";
+   "Please enter title, company, location and a valid HTTP/HTTPS URL.";
   return;
  }
 
- $("addJobBtn").disabled = true;
+ try{
+  busy = true;
+  $("addJobBtn").disabled = true;
+  $("adminMessage").textContent = "Saving job...";
 
- try {
   await addDoc(collection(db,"jobs"),{
-   title:title,
-   company:company,
-   location:location,
+   title,
+   company,
+   location,
    province:$("jobProvince").value,
    sector:$("jobSector").value,
    category:$("jobCategory").value,
-   url:url,
+   url,
    status:$("jobStatus").value,
-   createdAt:serverTimestamp()
+   createdAt:serverTimestamp(),
+   createdBy:auth.currentUser.uid
   });
 
+  $("adminMessage").textContent = "Job added successfully!";
+
+  ["jobTitle","jobCompany","jobLocation","jobUrl"].forEach(id=>{
+   $(id).value = "";
+  });
+
+  await refreshJobs();
+
+ }catch(error){
+  console.error(error);
   $("adminMessage").textContent =
-   "Job added successfully.";
-
-  [
-   "jobTitle",
-   "jobCompany",
-   "jobLocation",
-   "jobUrl"
-  ].forEach(id => $(id).value = "");
-
-  await loadJobs();
-
- } catch(error) {
-  $("adminMessage").textContent =
-   "Could not add job: " + error.message;
- } finally {
+   "Could not save job: " + friendlyError(error);
+ }finally{
+  busy = false;
   $("addJobBtn").disabled = false;
  }
 });
 
-// SEARCH AND FILTER EVENTS
+/* SEARCH AND FILTERS */
+
 $("searchBtn").addEventListener("click",showJobs);
 $("search").addEventListener("input",showJobs);
 $("province").addEventListener("change",showJobs);
 $("sector").addEventListener("change",showJobs);
 $("category").addEventListener("change",showJobs);
+
+/* FIREBASE INITIALIZATION */
+
+async function start(){
+ try{
+  await setPersistence(auth,browserLocalPersistence);
+  await loadPublicJobs();
+ }catch(error){
+  console.error(error);
+  $("jobs").innerHTML =
+   `<div class="empty">Firebase startup error: ${escapeHTML(friendlyError(error))}</div>`;
+ }
+}
+
+start();
 
 </script>
 </body>
